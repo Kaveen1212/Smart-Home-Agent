@@ -6,10 +6,17 @@ from agent.tools.light_controler import (
     get_lobby_led_status,
     change_lobby_led_status
 )
-from agent.tools.curtain_controler import (
+from agent.tools.curturn_controler import (
     get_curtain_status,
     control_curtain,
-    set_curtain_position
+    set_curtain_position,
+    set_curtain_state
+)
+from agent.tools.power_controler import (
+    get_power_monitor_status,
+    update_power_monitor,
+    check_power_change,
+    reset_power_monitor
 )
 from agent.tools.firebase_tools import (
     firebase_get,
@@ -30,6 +37,12 @@ def get_tools() -> List[BaseTool]:
         get_curtain_status,
         control_curtain,
         set_curtain_position,
+        set_curtain_state,
+        # Power monitoring tools
+        get_power_monitor_status,
+        update_power_monitor,
+        check_power_change,
+        reset_power_monitor,
         # Firebase database tools
         firebase_get,
         firebase_set,
